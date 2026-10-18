@@ -13,3 +13,60 @@ text = templite.render({
     'name': "Ned",
     'topics': ['Python', 'Geometry', 'Juggling'],
 })
+
+
+#CodeBuilder is a tool that allows you to create and manage code templates.
+class CodeBuilder(object):
+    """Build source code conveniently."""
+
+    def __init__(self, indent=0):
+        self.code = []
+        self.indent_level = indent
+
+    def add_line(self, line):
+        """ add a line of source to the code.
+
+        Indentation and newline will be added for you, don't provide them.
+
+        """
+        self.code.extend(["" * self.indent_level + line, "\n"])
+    INDENT_STEP = 4     # PEP8 says so!
+
+    def indent(self):
+        """Increase the current indent for the following lines."""
+        self.indent_level += self.INDENT_STEP
+
+    def dedent(self):
+        """Decrease the current indent for the following lines."""
+        self.indent_level -= self.INDENT_STEP
+
+    def add_section(self):
+        """Add a section, a sub-CodeBuilder."""
+        section = CodeBuilder(self.indent_level)
+        self.code.append(section)
+        return section
+
+    def __str__(self):
+        return "".join(str(c) for c in self.code)
+
+    def get_globals(self):
+        """Execute the code, and return a dictionary of the global variables it defines."""
+        #A check that the caller really finished all the blocks they started.
+        assert self.indent_level == 0
+        #Get the Python source as a string.
+        python_source = str(self)
+        #Execute the source, defining globals, and returning them
+        global_namespace = {}
+        exec (python_source, global_namespace)
+        return global_namespace
+
+    def __init__(self, text, *contexts):
+        """Contruct a Templite with the given 'text'.
+        
+        'contexts' are dictionaries of values to use for future renderings.
+        These are good for filters and global values.
+        
+        """
+        self.context = {}
+        for context in contexts:
+            self.context.update(context)
