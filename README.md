@@ -20,3 +20,5 @@ A curated gallery of simple, practical, and highly modular **Python scripts** bu
 | [Rock Paper Scissors](./Python-Scripts/Rock-Paper-Scissors.py) | A game of Rock Paper Scissors where the user chooses, and opponents choice is randomized | Beginner |
 | [Tip Calculator](./Python-Scripts/Tip%20Calculator.py) | A tip calculator where you enter the bill, tip percentage, and amount of people to split and gives a per person amount to pay | Beginner |
 | [Treasure Hunt](./Python-Scripts/Treasure-Hunt.py) | A game of IF Statements until you find the end goal of treasure! | Beginner |
+| [Caesar Cipher](./Python-Scripts/Ceasar-Cipher) | Encrypts and decrypts messages using a letter-shift cipher | Beginner |
+| [Hangman Game](./Python-Scripts/HangManGame) | Interactive word-guessing game with ASCII art stages | Beginner |
